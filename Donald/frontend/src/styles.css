@@ -1,0 +1,368 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap");
+
+:root {
+  --bg: #f7f4ef;
+  --panel: #fffdf9;
+  --text: #1f1a13;
+  --muted: #5d554c;
+  --line: #dfd6ca;
+  --accent: #d15328;
+  --accent-soft: #f5c7ad;
+  --ok: #1f8f58;
+  --warn: #c07800;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%, #ffe0c0 0, transparent 30%),
+    radial-gradient(circle at 85% 10%, #cce2ff 0, transparent 24%),
+    linear-gradient(160deg, #f7f4ef 0%, #efe9df 100%);
+  color: var(--text);
+}
+
+.dashboard {
+  width: min(1200px, 94vw);
+  margin: 2.4rem auto 3rem;
+  position: relative;
+  animation: rise-in 0.5s ease;
+}
+
+.ambient-shape {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(48px);
+  pointer-events: none;
+}
+
+.ambient-one {
+  width: 220px;
+  height: 220px;
+  background: #ffc08d;
+  top: -60px;
+  right: -40px;
+  opacity: 0.3;
+}
+
+.ambient-two {
+  width: 180px;
+  height: 180px;
+  background: #7ab8ff;
+  bottom: 20%;
+  left: -50px;
+  opacity: 0.25;
+}
+
+.hero {
+  background: linear-gradient(120deg, #2b2118 0%, #3a2a1f 100%);
+  color: #fff6ea;
+  border-radius: 22px;
+  padding: 1.8rem;
+  border: 1px solid #4d3a2b;
+  box-shadow: 0 20px 40px rgba(18, 9, 3, 0.22);
+}
+
+.hero h1 {
+  margin: 0.4rem 0 0.6rem;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.hero p {
+  margin: 0;
+  max-width: 70ch;
+  color: #f7dbbd;
+}
+
+.hero-actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.alert-list {
+  margin: 0.9rem 0 0;
+  padding-left: 1rem;
+  color: #ffe8d1;
+  font-size: 0.85rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.layout-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 8px 24px rgba(53, 30, 9, 0.08);
+  animation: rise-in 0.5s ease;
+}
+
+.panel-form {
+  grid-row: span 2;
+}
+
+.panel-head h2 {
+  margin: 0.2rem 0 0.6rem;
+  font-size: 1.3rem;
+}
+
+.eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.74rem;
+  margin: 0;
+  color: var(--muted);
+}
+
+.hint {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.grid-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.button-wrap {
+  display: flex;
+  align-items: flex-end;
+}
+
+input,
+textarea {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 10px;
+  padding: 0.6rem 0.7rem;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.93rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid rgba(209, 83, 40, 0.2);
+  border-color: var(--accent);
+}
+
+.upload-label input {
+  padding: 0.35rem;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.action-btn,
+.approve-btn,
+.reject-btn {
+  border: 0;
+  border-radius: 11px;
+  padding: 0.65rem 0.95rem;
+  font-family: "IBM Plex Mono", monospace;
+  cursor: pointer;
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+
+.action-btn {
+  background: var(--accent);
+  color: #fff;
+}
+
+.approve-btn {
+  background: var(--ok);
+  color: #fff;
+}
+
+.reject-btn {
+  background: #f1e5da;
+  color: #5c3d2a;
+}
+
+.action-btn:disabled,
+.approve-btn:disabled,
+.reject-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.action-btn:hover:not(:disabled),
+.approve-btn:hover:not(:disabled),
+.reject-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.stats-grid article {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.7rem;
+  background: #fffcf8;
+}
+
+.stats-grid p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.stats-grid strong {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 1.2rem;
+}
+
+.platform-table {
+  margin-top: 0.8rem;
+}
+
+.platform-table h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.platform-table ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.platform-table li {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 0.25rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.85rem;
+}
+
+.feed-list,
+.queue-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.feed-card,
+.queue-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.7rem;
+  align-items: center;
+  background: #fff;
+}
+
+.feed-card h3,
+.queue-card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.feed-card p,
+.queue-card p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.feed-meta {
+  display: grid;
+  gap: 0.2rem;
+  text-align: right;
+}
+
+.feed-meta span {
+  text-transform: uppercase;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+}
+
+.feed-meta a {
+  color: var(--accent);
+  font-size: 0.82rem;
+}
+
+.status-applied {
+  border-left: 4px solid var(--ok);
+}
+
+.status-flagged {
+  border-left: 4px solid var(--warn);
+}
+
+.status-skipped {
+  border-left: 4px solid #8b8177;
+}
+
+.queue-actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.error-text {
+  color: #ae1d21;
+  margin: 0.6rem 0 0;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 920px) {
+  .layout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-form {
+    grid-row: auto;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
